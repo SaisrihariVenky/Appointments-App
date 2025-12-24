@@ -1,0 +1,27 @@
+.bgs {
+  display: flex;
+  justify-content: space-around;
+  list-style-type: none;
+  border: 1px #b5b7c4 solid;
+  height: 85px;
+  width: 300px;
+  border-radius: 10px;
+  padding-left: 12px;
+}
+
+.star {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding-top: 10px;
+}
+.liststyle {
+  list-style-type: none;
+  margin-right: 13px;
+  margin-top: 13px;
+}
+.starbutn {
+  outline: none;
+  border: none;
+  background-color: transparent;
+}

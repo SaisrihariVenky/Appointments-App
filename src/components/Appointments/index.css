@@ -1,0 +1,139 @@
+.bg {
+  background-image: linear-gradient(#fbc7d4, #9796f0, #9897f0, #8b5cf6);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  width: 90vw;
+  background-color: white;
+  border-radius: 14px;
+}
+
+.upper-bg {
+  display: flex;
+  flex-direction: row;
+  gap: 10vw;
+  padding-top: 30px;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+.hed {
+  font-size: 40px;
+  font-family: Roboto;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.para {
+  font-size: 20px;
+  font-family: Roboto;
+  color: #475569;
+}
+
+.image-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.seperator {
+  border-width: 1px;
+  width: 80vw;
+  height: 1px;
+  color: #cbd2d9;
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.input-bg {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-name {
+  height: 38px;
+  width: 350px;
+  border-color: #dee0e3;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-family: Roboto;
+  font-size: 18px;
+  padding-left: 15px;
+  font-weight: 30px;
+}
+
+.input-comment {
+  height: 150px;
+  width: 350px;
+  border-color: #dee0e3;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  padding-left: 15px;
+  padding-top: 8px;
+  overflow-x: auto;
+  font-family: Roboto;
+}
+
+.buttn {
+  background-color: #8b5cf6;
+  height: 35px;
+  width: 60px;
+  font-size: 12px;
+  color: white;
+  font-family: Roboto;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.listitems {
+  display: flex;
+
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.listhead {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 780px;
+}
+
+.btn {
+  height: 25px;
+  width: 70px;
+  border: 1px solid #9796f0;
+  border-radius: 8px;
+  background-color: white;
+  color: #9796f0;
+}
+.apptext {
+  font-size: 20px;
+  font-weight: bold;
+  color: #171f46;
+  font-family: Roboto;
+  margin-top: 0px;
+}
+
+.Active {
+  background-color: #9897f0;
+  color: white;
+}
+.inActive {
+  background-color: transparent;
+}
