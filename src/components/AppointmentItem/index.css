@@ -1,27 +1,75 @@
-.bgs {
-  display: flex;
-  justify-content: space-around;
+.appointment-item {
   list-style-type: none;
-  border: 1px #b5b7c4 solid;
-  height: 85px;
-  width: 300px;
-  border-radius: 10px;
-  padding-left: 12px;
+  border: 1px solid #b5b7c4;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+@media screen and (min-width: 768px) {
+  .appointment-item {
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-bottom: 32px;
+    min-width: 297px;
+  }
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.title {
+  color: #171f46;
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0px;
+}
+
+@media screen and (min-width: 768px) {
+  .list-title-heading {
+    font-size: 18px;
+  }
+}
+
+.star-button {
+  background: transparent;
+  padding: 0;
+  border: none;
+  outline: none;
+  cursor: pointer;
 }
 
 .star {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  padding-top: 10px;
-}
-.liststyle {
-  list-style-type: none;
-  margin-right: 13px;
-  margin-top: 13px;
-}
-.starbutn {
-  outline: none;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  align-self: center;
   border: none;
-  background-color: transparent;
+  outline: none;
+}
+
+@media screen and (min-width: 768px) {
+  .star {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.date {
+  color: #7e858e;
+  font-family: 'Roboto';
+  font-size: 12px;
+  margin: 0px;
+}
+
+@media screen and (min-width: 768px) {
+  .date {
+    font-size: 16px;
+  }
 }

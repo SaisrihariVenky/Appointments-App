@@ -1,128 +1,141 @@
 import {Component} from 'react'
-import {v4 as uuidv4} from 'uuid'
+import {v4} from 'uuid'
 import {format} from 'date-fns'
+
 import AppointmentItem from '../AppointmentItem'
+
 import './index.css'
 
 class Appointments extends Component {
-  state = {InitialList: [], InputDate: '', title: '', starredbutton: false}
+  state = {
+    appointmentsList: [],
+    titleInput: '',
+    dateInput: '',
+    isFilterActive: false,
+  }
 
-  toggleStar = id => {
-    const {InitialList} = this.state
-
+  toggleIsStarred = id => {
     this.setState(prevState => ({
-      InitialList: prevState.InitialList.map(each => {
-        if (each.id === id) {
-          return {...each, isLiked: !each.isLiked}
+      appointmentsList: prevState.appointmentsList.map(eachAppointment => {
+        if (id === eachAppointment.id) {
+          return {...eachAppointment, isStarred: !eachAppointment.isStarred}
         }
-        return each
+        return eachAppointment
       }),
     }))
   }
 
-  starredButtonToggle = () => {
-    const {starredbutton} = this.state
+  onFilter = () => {
+    const {isFilterActive} = this.state
 
-    this.setState(prevState => ({
-      starredbutton: !prevState.starredbutton,
-    }))
+    this.setState({
+      isFilterActive: !isFilterActive,
+    })
   }
 
-  onChangeDate = event => {
-    this.setState({InputDate: event.target.value})
+  onChangeDateInput = event => {
+    this.setState({dateInput: event.target.value})
   }
 
-  onChangeTitle = event => {
-    this.setState({title: event.target.value})
+  onChangeTitleInput = event => {
+    this.setState({titleInput: event.target.value})
   }
 
-  addAppointment = event => {
-    const {InputDate, title} = this.state
+  onAddAppointment = event => {
     event.preventDefault()
-    const DateValue = format(new Date(InputDate), 'dd MMMM yyyy, EEEE')
-
-    const newAppoint = {
-      id: uuidv4(),
-      title,
-      DateValue,
-      isLiked: false,
-      isStarActive: false,
+    const {titleInput, dateInput} = this.state
+    const formattedDate = dateInput
+      ? format(new Date(dateInput), 'dd MMMM yyyy, EEEE')
+      : ''
+    const newAppointment = {
+      id: v4(),
+      title: titleInput,
+      date: formattedDate,
+      isStarred: false,
     }
+
     this.setState(prevState => ({
-      InitialList: [...prevState.InitialList, newAppoint],
-      title: '',
-      InputDate: '',
+      appointmentsList: [...prevState.appointmentsList, newAppointment],
+      titleInput: '',
+      dateInput: '',
     }))
+  }
+
+  getFilteredAppointmentsList = () => {
+    const {appointmentsList, isFilterActive} = this.state
+
+    if (isFilterActive) {
+      return appointmentsList.filter(
+        eachTransaction => eachTransaction.isStarred === true,
+      )
+    }
+    return appointmentsList
   }
 
   render() {
-    const {InputDate, title, InitialList, starredbutton} = this.state
-    const filteredList = starredbutton
-      ? InitialList.filter(each => each.isLiked)
-      : InitialList
+    const {titleInput, dateInput, isFilterActive} = this.state
+    const filterClassName = isFilterActive ? 'filter-filled' : 'filter-empty'
+    const filteredAppointmentsList = this.getFilteredAppointmentsList()
 
     return (
-      <div className="bg">
-        <div className="card">
-          <div className="upper-bg">
-            <div className="input-bg">
-              <h1 className="hed">Add Appointment</h1>
-              <form onSubmit={this.addAppointment}>
-                <label htmlFor="Title">Title</label>
+      <div className="app-container">
+        <div className="responsive-container">
+          <div className="appointments-container">
+            <div className="add-appointment-container">
+              <form className="form" onSubmit={this.onAddAppointment}>
+                <h1 className="add-appointment-heading">Add Appointment</h1>
+                <label htmlFor="title" className="label">
+                  TITLE
+                </label>
                 <input
-                  id="Title"
                   type="text"
-                  placeholder="Your name"
-                  className="input-name"
-                  value={title}
-                  onChange={this.onChangeTitle}
+                  id="title"
+                  value={titleInput}
+                  onChange={this.onChangeTitleInput}
+                  className="input"
+                  placeholder="Title"
                 />
-                <p>DATE</p>
+                <label htmlFor="date" className="label">
+                  DATE
+                </label>
                 <input
                   type="date"
-                  className="input-name"
-                  onChange={this.onChangeDate}
-                  value={InputDate}
+                  id="date"
+                  value={dateInput}
+                  onChange={this.onChangeDateInput}
+                  className="input"
                 />
-
-                <button type="submit" className="buttn">
+                <button type="submit" className="add-button">
                   Add
                 </button>
               </form>
-            </div>
-
-            <div className="image-div">
               <img
                 src="https://assets.ccbp.in/frontend/react-js/appointments-app/appointments-img.png"
                 alt="appointments"
+                className="appointments-img"
               />
             </div>
-          </div>
-          <hr className="seperator" />
-          <div className="listhead">
-            <div>
-              <h1 className="apptext">Appointments</h1>
-            </div>
-            <div>
+            <hr className="hr" />
+            <div className="header-with-filter-container">
+              <h1 className="appointments-heading">Appointments</h1>
               <button
                 type="button"
-                className={`btn ${starredbutton ? 'Active' : 'inActive'}`}
-                onClick={this.starredButtonToggle}
+                className={`filter-style ${filterClassName}`}
+                onClick={this.onFilter}
               >
                 Starred
               </button>
             </div>
+            <ul className="appointments-list">
+              {filteredAppointmentsList.map(eachAppointment => (
+                <AppointmentItem
+                  key={eachAppointment.id}
+                  appointmentDetails={eachAppointment}
+                  toggleIsStarred={this.toggleIsStarred}
+                />
+              ))}
+            </ul>
           </div>
-
-          <ul className="listitems">
-            {filteredList.map(eachItem => (
-              <AppointmentItem
-                eachDetail={eachItem}
-                key={eachItem.id}
-                toggleStar={this.toggleStar}
-              />
-            ))}
-          </ul>
         </div>
       </div>
     )
